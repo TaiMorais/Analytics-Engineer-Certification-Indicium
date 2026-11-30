@@ -1,0 +1,17 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: trailing-whitespace
+        exclude: '\.(ipynb|pdf|drawio)$'
+      - id: end-of-file-fixer
+        exclude: '\.(ipynb|pdf|drawio)$'
+      - id: detect-private-key
+  - repo: local
+    hooks:
+      - id: sqlfluff-dbt
+        name: SQLFluff Databricks (dbt)
+        entry: python -m sqlfluff lint
+        language: system
+        files: ^(models|tests|analyses)/.*\.sql$

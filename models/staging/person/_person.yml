@@ -1,0 +1,69 @@
+version: 2
+models:
+  - name: stg_address
+    description: Projeção tipada de person_address. Grão da origem e chave natural ship_to_address_id.
+    data_tests:
+      - same_row_count:
+          arguments:
+            compare_model: source('adventure_works', 'person_address')
+    columns:
+      - name: ship_to_address_id
+        description: Campo addressid projetado por cast(addressid as bigint).
+        data_tests:
+          - not_null
+          - unique
+      - name: city
+        description: Campo city projetado por trim(city).
+      - name: state_province_id
+        description: Campo stateprovinceid projetado por cast(stateprovinceid as bigint).
+        data_tests:
+          - not_null
+  - name: stg_country_region
+    description: Projeção tipada de person_countryregion. Grão da origem e chave natural country_code.
+    data_tests:
+      - same_row_count:
+          arguments:
+            compare_model: source('adventure_works', 'person_countryregion')
+    columns:
+      - name: country_code
+        description: Campo countryregioncode projetado por trim(countryregioncode).
+        data_tests:
+          - unique
+      - name: country_name
+        description: Campo name projetado por trim(name).
+  - name: stg_person
+    description: Projeção tipada de person_person. Grão da origem e chave natural person_id.
+    data_tests:
+      - same_row_count:
+          arguments:
+            compare_model: source('adventure_works', 'person_person')
+    columns:
+      - name: person_id
+        description: Campo businessentityid projetado por cast(businessentityid as bigint).
+        data_tests:
+          - not_null
+          - unique
+      - name: first_name
+        description: Campo firstname projetado por trim(firstname).
+      - name: middle_name
+        description: Campo middlename projetado por trim(middlename).
+      - name: last_name
+        description: Campo lastname projetado por trim(lastname).
+  - name: stg_state_province
+    description: Projeção tipada de person_stateprovince. Grão da origem e chave natural state_province_id.
+    data_tests:
+      - same_row_count:
+          arguments:
+            compare_model: source('adventure_works', 'person_stateprovince')
+    columns:
+      - name: state_province_id
+        description: Campo stateprovinceid projetado por cast(stateprovinceid as bigint).
+        data_tests:
+          - not_null
+          - unique
+      - name: state_name
+        description: Campo name projetado por trim(name).
+      - name: country_code
+        description: Campo countryregioncode projetado por trim(countryregioncode).
+        data_tests:
+          - not_null

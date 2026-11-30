@@ -1,0 +1,33 @@
+version: 2
+models:
+  - name: bridge_sales_reason
+    description: Pares de pedido e motivo para propagação de filtros. Chave primária composta por fk_order
+      e fk_sales_reason. Pedidos sem motivo têm um par sintético. Propaga a seleção de motivos para os pedidos
+      e preserva um único par por associação.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns:
+              - fk_order
+              - fk_sales_reason
+    columns:
+      - name: fk_order
+        description: Chave estrangeira para dim_order.sk_order.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_order')
+                field: sk_order
+      - name: fk_sales_reason
+        description: Chave estrangeira para dim_sales_reason.sk_sales_reason.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_sales_reason')
+                field: sk_sales_reason
+      - name: sales_order_id
+        description: Identificador do pedido.
+      - name: sales_reason_id
+        description: Identificador do motivo ou -1.

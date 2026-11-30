@@ -1,0 +1,32 @@
+version: 2
+models:
+- name: int_country_region_valid
+  description: Um país por código. Exclui países sem chave, incluindo Namibia.
+  columns:
+  - name: country_code
+    data_tests:
+    - not_null
+    - unique
+- name: int_geography_enriched
+  description: Um endereço de entrega. Consolida estados e países válidos.
+  data_tests:
+  - same_grain:
+      arguments:
+        compare_model: ref('stg_address')
+        columns:
+        - ship_to_address_id
+  columns:
+  - name: state_province_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_state_province')
+          field: state_province_id
+  - name: country_code
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('int_country_region_valid')
+          field: country_code

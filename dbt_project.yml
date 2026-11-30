@@ -1,0 +1,44 @@
+name: 'adventure_works'
+version: '1.0.0'
+config-version: 2
+
+profile: 'adventure_works'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  adventure_works:
+    staging:
+      +materialized: view
+      +tags: [bronze]
+    intermediate:
+      +materialized: view
+      +tags: [silver]
+    marts:
+      +materialized: table
+      +tags: [gold]
+
+data_tests:
+  adventure_works:
+    staging:
+      sales:
+        +tags: [bronze]
+      production:
+        +tags: [bronze]
+      person:
+        +tags: [bronze]
+    intermediate:
+      +tags: [silver]
+    marts:
+      +tags: [gold]
+    silver:
+      +tags: [silver]
+    gold:
+      +tags: [gold]
