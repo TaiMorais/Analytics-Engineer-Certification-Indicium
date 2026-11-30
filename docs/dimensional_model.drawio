@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="adventure-works" name="Modelo dimensional">
+    <mxGraphModel dx="1450" dy="955" grid="1" gridSize="10" page="1" pageWidth="1470" pageHeight="955">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" vertex="1" parent="1" value="&lt;b&gt;Adventure Works&lt;/b&gt; · Modelo dimensional comercial" style="text;html=1;align=left;fontSize=22;fontColor=#102A43;">
+          <mxGeometry as="geometry" x="40" y="24" width="1375" height="49" />
+        </mxCell>
+        <mxCell id="dim_product" value="&lt;b style=&quot;font-size:16px;color:#274c65&quot;&gt;dim_product&lt;/b&gt;&lt;br&gt;&lt;br&gt;Grão · Produto&lt;br&gt;PK · sk_product&lt;br&gt;Natural · product_id&lt;br&gt;Atributos · product_name,&lt;br&gt;product_subcategory_name,&lt;br&gt;product_category_name&lt;br&gt;Origem · production_product,&lt;br&gt;production_productsubcategory,&lt;br&gt;production_productcategory" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=13;fillColor=#ffffff;strokeColor=#274c65;fontSize=12;fontColor=#102a43;">
+          <mxGeometry as="geometry" x="40" y="95" width="310" height="195" />
+        </mxCell>
+        <mxCell id="dim_customer" value="&lt;b style=&quot;font-size:16px;color:#274c65&quot;&gt;dim_customer&lt;/b&gt;&lt;br&gt;&lt;br&gt;Grão · Cliente&lt;br&gt;PK · sk_customer&lt;br&gt;Natural · customer_id&lt;br&gt;Atributos · customer_name,&lt;br&gt;customer_type&lt;br&gt;Origem · sales_customer,&lt;br&gt;person_person, sales_store" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=13;fillColor=#ffffff;strokeColor=#274c65;fontSize=12;fontColor=#102a43;">
+          <mxGeometry as="geometry" x="40" y="310" width="310" height="185" />
+        </mxCell>
+        <mxCell id="dim_date" value="&lt;b style=&quot;font-size:16px;color:#274c65&quot;&gt;dim_date&lt;/b&gt;&lt;br&gt;&lt;br&gt;Grão · Dia&lt;br&gt;PK · sk_date&lt;br&gt;Natural · date_day&lt;br&gt;Atributos · year, quarter, month,&lt;br&gt;year_month&lt;br&gt;Origem · sales_salesorderheader" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=13;fillColor=#ffffff;strokeColor=#274c65;fontSize=12;fontColor=#102a43;">
+          <mxGeometry as="geometry" x="40" y="515" width="310" height="185" />
+        </mxCell>
+        <mxCell id="dim_geography" value="&lt;b style=&quot;font-size:16px;color:#274c65&quot;&gt;dim_geography&lt;/b&gt;&lt;br&gt;&lt;br&gt;Grão · Endereço de entrega&lt;br&gt;PK · sk_geography&lt;br&gt;Natural · ship_to_address_id&lt;br&gt;Atributos · city_label, state_name,&lt;br&gt;country_name&lt;br&gt;Origem · person_address,&lt;br&gt;person_stateprovince,&lt;br&gt;person_countryregion" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=13;fillColor=#ffffff;strokeColor=#274c65;fontSize=12;fontColor=#102a43;">
+          <mxGeometry as="geometry" x="40" y="720" width="310" height="195" />
+        </mxCell>
+        <mxCell id="dim_credit_card" value="&lt;b style=&quot;font-size:16px;color:#274c65&quot;&gt;dim_credit_card&lt;/b&gt;&lt;br&gt;&lt;br&gt;Grão · Cartão ou membro sintético&lt;br&gt;PK · sk_credit_card&lt;br&gt;Natural · credit_card_id&lt;br&gt;Atributos · card_type&lt;br&gt;Origem · sales_creditcard" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=13;fillColor=#ffffff;strokeColor=#274c65;fontSize=12;fontColor=#102a43;">
+          <mxGeometry as="geometry" x="418" y="95" width="305" height="155" />
+        </mxCell>
+        <mxCell id="dim_order_status" value="&lt;b style=&quot;font-size:16px;color:#274c65&quot;&gt;dim_order_status&lt;/b&gt;&lt;br&gt;&lt;br&gt;Grão · Código de status&lt;br&gt;PK · sk_order_status&lt;br&gt;Natural · order_status_id&lt;br&gt;Atributos · order_status_name&lt;br&gt;Origem · mapeamento oficial&lt;br&gt;AdventureWorks" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=13;fillColor=#ffffff;strokeColor=#274c65;fontSize=12;fontColor=#102a43;">
+          <mxGeometry as="geometry" x="748" y="95" width="305" height="155" />
+        </mxCell>
+        <mxCell id="fct_sales" value="&lt;b style=&quot;font-size:16px;color:#134e70&quot;&gt;fct_sales&lt;/b&gt;&lt;br&gt;&lt;br&gt;Grão · Item do pedido&lt;br&gt;PK · sk_sales_item&lt;br&gt;Natural · sales_order_id + sales_order_detail_id&lt;br&gt;FK · fk_product, fk_customer, fk_date, fk_geography,&lt;br&gt;fk_credit_card, fk_order_status, fk_order&lt;br&gt;Atributos · quantity, unit_price,&lt;br&gt;unit_price_discount, gross_revenue, discount_amount,&lt;br&gt;net_revenue&lt;br&gt;Origem · sales_salesorderdetail,&lt;br&gt;sales_salesorderheader" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=13;fillColor=#deedf9;strokeColor=#134e70;fontSize=12;fontColor=#102a43;">
+          <mxGeometry as="geometry" x="470" y="330" width="430" height="385" />
+        </mxCell>
+        <mxCell id="dim_order" value="&lt;b style=&quot;font-size:16px;color:#274c65&quot;&gt;dim_order&lt;/b&gt;&lt;br&gt;&lt;br&gt;Grão · Pedido&lt;br&gt;PK · sk_order&lt;br&gt;Natural · sales_order_id&lt;br&gt;Origem · sales_salesorderheader" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=13;fillColor=#ffffff;strokeColor=#274c65;fontSize=12;fontColor=#102a43;">
+          <mxGeometry as="geometry" x="1100" y="155" width="315" height="150" />
+        </mxCell>
+        <mxCell id="bridge_sales_reason" value="&lt;b style=&quot;font-size:16px;color:#77612a&quot;&gt;bridge_sales_reason&lt;/b&gt;&lt;br&gt;&lt;br&gt;Grão · Associação pedido–motivo&lt;br&gt;PK · fk_order + fk_sales_reason&lt;br&gt;Natural · sales_order_id + sales_reason_id&lt;br&gt;FK · fk_order, fk_sales_reason&lt;br&gt;Origem ·&lt;br&gt;sales_salesorderheadersalesreason,&lt;br&gt;sales_salesorderheader" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=13;fillColor=#fcf4dd;strokeColor=#77612a;fontSize=12;fontColor=#102a43;">
+          <mxGeometry as="geometry" x="1100" y="420" width="315" height="190" />
+        </mxCell>
+        <mxCell id="dim_sales_reason" value="&lt;b style=&quot;font-size:16px;color:#274c65&quot;&gt;dim_sales_reason&lt;/b&gt;&lt;br&gt;&lt;br&gt;Grão · Motivo ou membro sintético&lt;br&gt;PK · sk_sales_reason&lt;br&gt;Natural · sales_reason_id&lt;br&gt;Atributos · reason_name, reason_type&lt;br&gt;Origem · sales_salesreason" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=13;fillColor=#ffffff;strokeColor=#274c65;fontSize=12;fontColor=#102a43;">
+          <mxGeometry as="geometry" x="1100" y="730" width="315" height="165" />
+        </mxCell>
+        <mxCell id="edge0" source="dim_product" target="fct_sales" value="1 : N" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=ERone;endArrow=ERmany;strokeColor=#526d82;fontSize=11;labelBackgroundColor=#f4f7fb;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge1" source="dim_customer" target="fct_sales" value="1 : N" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=ERone;endArrow=ERmany;strokeColor=#526d82;fontSize=11;labelBackgroundColor=#f4f7fb;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge2" source="dim_date" target="fct_sales" value="1 : N" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=ERone;endArrow=ERmany;strokeColor=#526d82;fontSize=11;labelBackgroundColor=#f4f7fb;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge3" source="dim_geography" target="fct_sales" value="1 : N" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=ERone;endArrow=ERmany;strokeColor=#526d82;fontSize=11;labelBackgroundColor=#f4f7fb;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge4" source="dim_credit_card" target="fct_sales" value="1 : N" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=ERone;endArrow=ERmany;strokeColor=#526d82;fontSize=11;labelBackgroundColor=#f4f7fb;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge5" source="dim_order_status" target="fct_sales" value="1 : N" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=ERone;endArrow=ERmany;strokeColor=#526d82;fontSize=11;labelBackgroundColor=#f4f7fb;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge6" source="dim_order" target="fct_sales" value="1 : N" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=ERone;endArrow=ERmany;strokeColor=#526d82;fontSize=11;labelBackgroundColor=#f4f7fb;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge7" source="dim_order" target="bridge_sales_reason" value="1 : N" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=ERone;endArrow=ERmany;strokeColor=#526d82;fontSize=11;labelBackgroundColor=#f4f7fb;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge8" source="dim_sales_reason" target="bridge_sales_reason" value="1 : N" parent="1" edge="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=ERone;endArrow=ERmany;strokeColor=#526d82;fontSize=11;labelBackgroundColor=#f4f7fb;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="legend" vertex="1" parent="1" value="Pedidos e motivos têm cardinalidade N:M.&lt;br&gt;A bridge representa cada par uma única vez.&lt;br&gt;&lt;br&gt;Raw · fea_academy.adventure_works&lt;br&gt;Gold · fea_academy.analytics" style="text;html=1;align=left;verticalAlign=top;fontSize=14;fontColor=#274c65;">
+          <mxGeometry as="geometry" x="478" y="751" width="480" height="140" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
