@@ -1,0 +1,57 @@
+version: 2
+models:
+  - name: stg_product
+    description: Projeção tipada de production_product. Grão da origem e chave natural product_id.
+    data_tests:
+      - same_row_count:
+          arguments:
+            compare_model: source('adventure_works', 'production_product')
+      - valid_source_casts:
+          arguments:
+            raw_source: source('adventure_works', 'production_product')
+            invalid_conditions:
+              - productsubcategoryid <> cast(productsubcategoryid as bigint)
+    columns:
+      - name: product_id
+        description: Campo productid projetado por cast(productid as bigint).
+        data_tests:
+          - not_null
+          - unique
+      - name: product_name
+        description: Campo name projetado por trim(name).
+      - name: product_number
+        description: Campo productnumber projetado por trim(productnumber).
+      - name: product_subcategory_id
+        description: Campo productsubcategoryid projetado por cast(productsubcategoryid as bigint).
+  - name: stg_product_category
+    description: Projeção tipada de production_productcategory. Grão da origem e chave natural product_category_id.
+    data_tests:
+      - same_row_count:
+          arguments:
+            compare_model: source('adventure_works', 'production_productcategory')
+    columns:
+      - name: product_category_id
+        description: Campo productcategoryid projetado por cast(productcategoryid as bigint).
+        data_tests:
+          - not_null
+          - unique
+      - name: product_category_name
+        description: Campo name projetado por trim(name).
+  - name: stg_product_subcategory
+    description: Projeção tipada de production_productsubcategory. Grão da origem e chave natural product_subcategory_id.
+    data_tests:
+      - same_row_count:
+          arguments:
+            compare_model: source('adventure_works', 'production_productsubcategory')
+    columns:
+      - name: product_subcategory_id
+        description: Campo productsubcategoryid projetado por cast(productsubcategoryid as bigint).
+        data_tests:
+          - not_null
+          - unique
+      - name: product_category_id
+        description: Campo productcategoryid projetado por cast(productcategoryid as bigint).
+        data_tests:
+          - not_null
+      - name: product_subcategory_name
+        description: Campo name projetado por trim(name).

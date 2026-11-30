@@ -1,0 +1,283 @@
+version: 2
+sources:
+  - name: adventure_works
+    database: fea_academy
+    schema: adventure_works
+    description: Dados brutos da Adventure Works utilizados no escopo comercial.
+    tables:
+      - name: sales_salesorderheader
+        description: Uma linha por pedido de venda. Chave natural candidata `salesorderid`. Fornece data, cliente,
+          endereço de entrega, status e canal. Há pedidos sem cartão cadastrado.
+        columns:
+          - name: salesorderid
+            data_tests:
+              - not_null
+              - unique
+            description: Identificador do pedido de venda.
+          - name: customerid
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('adventure_works', 'sales_customer')
+                    field: customerid
+            description: Identificador do cliente cadastrado.
+          - name: shiptoaddressid
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('adventure_works', 'person_address')
+                    field: addressid
+            description: Identificador do endereço cadastrado ou de entrega.
+          - name: creditcardid
+            data_tests:
+              - relationships:
+                  arguments:
+                    to: source('adventure_works', 'sales_creditcard')
+                    field: creditcardid
+            description: Identificador cadastral do cartão.
+          - name: orderdate
+            description: Data do pedido armazenada na origem como texto.
+          - name: status
+            description: Código oficial do status.
+          - name: onlineorderflag
+            description: Indicador de pedido online.
+      - name: sales_salesorderdetail
+        description: Uma linha por item de pedido. Chave natural candidata `salesorderid + salesorderdetailid`.
+          Contém a quantidade, o preço e a taxa de desconto usados no cálculo da receita.
+        data_tests:
+          - unique_combination:
+              arguments:
+                columns:
+                  - salesorderid
+                  - salesorderdetailid
+        columns:
+          - name: salesorderid
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('adventure_works', 'sales_salesorderheader')
+                    field: salesorderid
+            description: Identificador do pedido de venda.
+          - name: salesorderdetailid
+            data_tests:
+              - not_null
+            description: Identificador do item no pedido.
+          - name: productid
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('adventure_works', 'production_product')
+                    field: productid
+            description: Identificador do produto.
+          - name: orderqty
+            description: Quantidade de unidades no item.
+          - name: unitprice
+            description: Preço por unidade antes do desconto.
+          - name: unitpricediscount
+            description: Fração de desconto sobre o preço unitário.
+      - name: sales_customer
+        description: Uma linha por cliente cadastrado. Chave natural candidata `customerid`. Relaciona o cliente
+          a pessoa ou loja. Cada vínculo pode estar ausente.
+        columns:
+          - name: customerid
+            data_tests:
+              - not_null
+              - unique
+            description: Identificador do cliente cadastrado.
+          - name: personid
+            data_tests:
+              - relationships:
+                  arguments:
+                    to: source('adventure_works', 'person_person')
+                    field: businessentityid
+            description: Identificador da pessoa.
+          - name: storeid
+            data_tests:
+              - relationships:
+                  arguments:
+                    to: source('adventure_works', 'sales_store')
+                    field: businessentityid
+            description: Identificador da loja.
+      - name: person_person
+        description: Uma linha por pessoa cadastrada. Chave natural candidata `businessentityid`. Fornece os
+          componentes do nome do cliente individual. O nome do meio é opcional.
+        columns:
+          - name: businessentityid
+            data_tests:
+              - not_null
+              - unique
+            description: Identificador da pessoa.
+          - name: firstname
+            description: Primeiro nome da pessoa.
+          - name: middlename
+            description: Nome do meio opcional.
+          - name: lastname
+            description: Sobrenome da pessoa.
+      - name: sales_store
+        description: Uma linha por loja cadastrada. Chave natural candidata `businessentityid`. Fornece o nome
+          de clientes corporativos. Alguns nomes contêm espaços externos.
+        columns:
+          - name: businessentityid
+            data_tests:
+              - not_null
+              - unique
+            description: Identificador da loja.
+          - name: name
+            description: Nome cadastral da loja.
+      - name: production_product
+        description: Uma linha por produto. Chave natural candidata `productid`. Fornece o cadastro comercial.
+          A subcategoria é opcional.
+        columns:
+          - name: productid
+            data_tests:
+              - not_null
+              - unique
+            description: Identificador do produto.
+          - name: productsubcategoryid
+            data_tests:
+              - relationships:
+                  arguments:
+                    to: source('adventure_works', 'production_productsubcategory')
+                    field: productsubcategoryid
+            description: Identificador da subcategoria.
+          - name: name
+            description: Nome comercial do produto.
+          - name: productnumber
+            description: Código comercial do produto.
+      - name: production_productsubcategory
+        description: Uma linha por subcategoria de produto. Chave natural candidata `productsubcategoryid`.
+          Relaciona a subcategoria à respectiva categoria.
+        columns:
+          - name: productsubcategoryid
+            data_tests:
+              - not_null
+              - unique
+            description: Identificador da subcategoria.
+          - name: productcategoryid
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('adventure_works', 'production_productcategory')
+                    field: productcategoryid
+            description: Identificador da categoria.
+          - name: name
+            description: Nome da subcategoria.
+      - name: production_productcategory
+        description: Uma linha por categoria de produto. Chave natural candidata `productcategoryid`. Identifica
+          o nível superior da hierarquia de produtos.
+        columns:
+          - name: productcategoryid
+            data_tests:
+              - not_null
+              - unique
+            description: Identificador da categoria.
+          - name: name
+            description: Nome da categoria.
+      - name: sales_creditcard
+        description: Uma linha por cartão cadastrado. Chave natural candidata `creditcardid`. Fornece o tipo
+          de cartão. A projeção exclui número e outros atributos sensíveis.
+        columns:
+          - name: creditcardid
+            data_tests:
+              - not_null
+              - unique
+            description: Identificador cadastral do cartão.
+          - name: cardtype
+            description: Tipo de cartão cadastrado.
+      - name: sales_salesreason
+        description: Uma linha por motivo de venda. Chave natural candidata `salesreasonid`. Cataloga nomes
+          e tipos de motivos, incluindo Promotion.
+        columns:
+          - name: salesreasonid
+            data_tests:
+              - not_null
+              - unique
+            description: Identificador do motivo de venda.
+          - name: name
+            description: Nome do motivo de venda.
+          - name: reasontype
+            description: Tipo de motivo de venda.
+      - name: sales_salesorderheadersalesreason
+        description: Uma linha por par de pedido e motivo. Chave natural candidata `salesorderid + salesreasonid`.
+          Um pedido pode ter vários motivos ou nenhuma associação.
+        data_tests:
+          - unique_combination:
+              arguments:
+                columns:
+                  - salesorderid
+                  - salesreasonid
+        columns:
+          - name: salesorderid
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('adventure_works', 'sales_salesorderheader')
+                    field: salesorderid
+            description: Identificador do pedido de venda.
+          - name: salesreasonid
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('adventure_works', 'sales_salesreason')
+                    field: salesreasonid
+            description: Identificador do motivo de venda.
+      - name: person_address
+        description: Uma linha por endereço cadastrado. Chave natural candidata `addressid`. Informa a cidade
+          e a divisão administrativa do endereço de entrega.
+        columns:
+          - name: addressid
+            data_tests:
+              - not_null
+              - unique
+            description: Identificador do endereço cadastrado ou de entrega.
+          - name: stateprovinceid
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('adventure_works', 'person_stateprovince')
+                    field: stateprovinceid
+            description: Identificador do estado ou província.
+          - name: city
+            description: Cidade do endereço.
+      - name: person_stateprovince
+        description: Uma linha por estado ou província. Chave natural candidata `stateprovinceid`. Relaciona
+          a divisão administrativa ao país.
+        columns:
+          - name: stateprovinceid
+            data_tests:
+              - not_null
+              - unique
+            description: Identificador do estado ou província.
+          - name: countryregioncode
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('adventure_works', 'person_countryregion')
+                    field: countryregioncode
+            description: Código do país ou região.
+          - name: name
+            description: Nome do estado ou província.
+      - name: person_countryregion
+        description: 'Uma linha por país ou região. Chave natural candidata `countryregioncode`. A origem contém
+          uma linha de Namibia com countryregioncode nulo. Staging preserva a linha e intermediate a exclui
+          antes do consumo. O teste de não nulidade em Raw tem severidade warn: nenhum estado referencia a
+          linha, e o modelo intermediate de países exige uma chave válida.'
+        columns:
+          - name: countryregioncode
+            data_tests:
+              - not_null:
+                  config:
+                    severity: warn
+              - unique
+            description: Código do país ou região.
+          - name: name
+            description: Nome do país ou região.

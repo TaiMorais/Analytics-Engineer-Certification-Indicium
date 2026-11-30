@@ -1,0 +1,173 @@
+version: 2
+models:
+  - name: stg_credit_card
+    description: Projeção tipada de sales_creditcard. Grão da origem e chave natural credit_card_id.
+    data_tests:
+      - same_row_count:
+          arguments:
+            compare_model: source('adventure_works', 'sales_creditcard')
+    columns:
+      - name: credit_card_id
+        description: Campo creditcardid projetado por cast(creditcardid as bigint).
+        data_tests:
+          - not_null
+          - unique
+      - name: card_type
+        description: Campo cardtype projetado por trim(cardtype).
+  - name: stg_customer
+    description: Projeção tipada de sales_customer. Grão da origem e chave natural customer_id.
+    data_tests:
+      - same_row_count:
+          arguments:
+            compare_model: source('adventure_works', 'sales_customer')
+      - valid_source_casts:
+          arguments:
+            raw_source: source('adventure_works', 'sales_customer')
+            invalid_conditions:
+              - personid <> cast(personid as bigint)
+              - storeid <> cast(storeid as bigint)
+    columns:
+      - name: customer_id
+        description: Campo customerid projetado por cast(customerid as bigint).
+        data_tests:
+          - not_null
+          - unique
+      - name: person_id
+        description: Campo personid projetado por cast(personid as bigint).
+      - name: store_id
+        description: Campo storeid projetado por cast(storeid as bigint).
+  - name: stg_order_sales_reason
+    description: Projeção tipada de sales_salesorderheadersalesreason. Grão da origem e chave natural sales_order_id
+      + sales_reason_id.
+    data_tests:
+      - same_row_count:
+          arguments:
+            compare_model: source('adventure_works', 'sales_salesorderheadersalesreason')
+      - unique_combination:
+          arguments:
+            columns:
+              - sales_order_id
+              - sales_reason_id
+    columns:
+      - name: sales_order_id
+        description: Campo salesorderid projetado por cast(salesorderid as bigint).
+        data_tests:
+          - not_null
+      - name: sales_reason_id
+        description: Campo salesreasonid projetado por cast(salesreasonid as bigint).
+        data_tests:
+          - not_null
+  - name: stg_sales_order_detail
+    description: Projeção tipada de sales_salesorderdetail. Grão da origem e chave natural sales_order_id + sales_order_detail_id.
+    data_tests:
+      - same_row_count:
+          arguments:
+            compare_model: source('adventure_works', 'sales_salesorderdetail')
+      - unique_combination:
+          arguments:
+            columns:
+              - sales_order_id
+              - sales_order_detail_id
+      - valid_source_casts:
+          arguments:
+            raw_source: source('adventure_works', 'sales_salesorderdetail')
+            invalid_conditions:
+              - orderqty <> cast(orderqty as int)
+              - unitprice <> cast(cast(unitprice as decimal(15, 4)) as double)
+              - unitpricediscount <> cast(cast(unitpricediscount as decimal(10, 8)) as double)
+    columns:
+      - name: sales_order_id
+        description: Campo salesorderid projetado por cast(salesorderid as bigint).
+        data_tests:
+          - not_null
+      - name: sales_order_detail_id
+        description: Campo salesorderdetailid projetado por cast(salesorderdetailid as bigint).
+        data_tests:
+          - not_null
+      - name: product_id
+        description: Campo productid projetado por cast(productid as bigint).
+        data_tests:
+          - not_null
+      - name: quantity
+        description: Campo orderqty projetado por cast(orderqty as int).
+        data_tests:
+          - not_null
+      - name: unit_price
+        description: Campo unitprice projetado por cast(unitprice as decimal(15, 4)).
+        data_tests:
+          - not_null
+      - name: unit_price_discount
+        description: Campo unitpricediscount projetado por cast(unitpricediscount as decimal(10, 8)).
+        data_tests:
+          - not_null
+  - name: stg_sales_order_header
+    description: Projeção tipada de sales_salesorderheader. Grão da origem e chave natural sales_order_id.
+    data_tests:
+      - same_row_count:
+          arguments:
+            compare_model: source('adventure_works', 'sales_salesorderheader')
+      - valid_source_casts:
+          arguments:
+            raw_source: source('adventure_works', 'sales_salesorderheader')
+            invalid_conditions:
+              - creditcardid <> cast(creditcardid as bigint)
+              - orderdate is not null and (try_cast(left(orderdate, 10) as date) is null or date_format(try_cast(left(orderdate,
+                10) as date), 'yyyy-MM-dd') <> left(orderdate, 10))
+    columns:
+      - name: sales_order_id
+        description: Campo salesorderid projetado por cast(salesorderid as bigint).
+        data_tests:
+          - not_null
+          - unique
+      - name: order_date
+        description: Campo orderdate projetado por cast(left(orderdate, 10) as date).
+        data_tests:
+          - not_null
+      - name: customer_id
+        description: Campo customerid projetado por cast(customerid as bigint).
+        data_tests:
+          - not_null
+      - name: ship_to_address_id
+        description: Campo shiptoaddressid projetado por cast(shiptoaddressid as bigint).
+        data_tests:
+          - not_null
+      - name: credit_card_id
+        description: Campo creditcardid projetado por cast(creditcardid as bigint).
+      - name: order_status_id
+        description: Campo status projetado por cast(status as int).
+        data_tests:
+          - not_null
+      - name: online_order_flag
+        description: Campo onlineorderflag projetado por cast(onlineorderflag as boolean).
+        data_tests:
+          - not_null
+  - name: stg_sales_reason
+    description: Projeção tipada de sales_salesreason. Grão da origem e chave natural sales_reason_id.
+    data_tests:
+      - same_row_count:
+          arguments:
+            compare_model: source('adventure_works', 'sales_salesreason')
+    columns:
+      - name: sales_reason_id
+        description: Campo salesreasonid projetado por cast(salesreasonid as bigint).
+        data_tests:
+          - not_null
+          - unique
+      - name: reason_name
+        description: Campo name projetado por trim(name).
+      - name: reason_type
+        description: Campo reasontype projetado por trim(reasontype).
+  - name: stg_store
+    description: Projeção tipada de sales_store. Grão da origem e chave natural store_id.
+    data_tests:
+      - same_row_count:
+          arguments:
+            compare_model: source('adventure_works', 'sales_store')
+    columns:
+      - name: store_id
+        description: Campo businessentityid projetado por cast(businessentityid as bigint).
+        data_tests:
+          - not_null
+          - unique
+      - name: store_name
+        description: Campo name projetado por trim(name).

@@ -1,0 +1,23 @@
+version: 2
+models:
+- name: int_products_enriched
+  description: Um produto. Consolida a hierarquia preservando produtos sem classificação.
+  data_tests:
+  - same_grain:
+      arguments:
+        compare_model: ref('stg_product')
+        columns:
+        - product_id
+  columns:
+  - name: product_subcategory_id
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('stg_product_subcategory')
+          field: product_subcategory_id
+  - name: product_category_id
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('stg_product_category')
+          field: product_category_id

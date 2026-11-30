@@ -1,0 +1,105 @@
+version: 2
+models:
+  - name: fct_sales
+    description: Uma linha por item de pedido. Receita comercial calculada em decimal a partir de preço, quantidade
+      e desconto do item, excluindo impostos e frete. Chave primária sk_sales_item e chave natural composta
+      pelo pedido e detalhe. Base de receita bruta, desconto, receita líquida, unidades, pedidos distintos
+      e ticket dinâmico.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns:
+              - sales_order_id
+              - sales_order_detail_id
+    columns:
+      - name: sk_sales_item
+        description: SHA-256 determinístico da chave natural do item.
+        data_tests:
+          - not_null
+          - unique
+      - name: fk_order
+        description: Chave estrangeira para dim_order.sk_order.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_order')
+                field: sk_order
+      - name: fk_product
+        description: Chave estrangeira para dim_product.sk_product.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: sk_product
+      - name: fk_customer
+        description: Chave estrangeira para dim_customer.sk_customer.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: sk_customer
+      - name: fk_date
+        description: Chave estrangeira para dim_date.sk_date.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: sk_date
+      - name: fk_geography
+        description: Chave estrangeira para dim_geography.sk_geography.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_geography')
+                field: sk_geography
+      - name: fk_credit_card
+        description: Chave estrangeira para dim_credit_card.sk_credit_card.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_credit_card')
+                field: sk_credit_card
+      - name: fk_order_status
+        description: Chave estrangeira para dim_order_status.sk_order_status.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_order_status')
+                field: sk_order_status
+      - name: sales_order_id
+        description: Identificador do pedido.
+      - name: sales_order_detail_id
+        description: Identificador do item no pedido.
+      - name: product_id
+        description: Produto vendido.
+      - name: customer_id
+        description: Cliente do pedido.
+      - name: order_date
+        description: Data da venda.
+      - name: ship_to_address_id
+        description: Endereço de entrega.
+      - name: credit_card_id
+        description: Identificador cadastral ou -1 quando ausente.
+      - name: order_status_id
+        description: Status do pedido.
+      - name: online_order_flag
+        description: Indicador de pedido online.
+      - name: quantity
+        description: Unidades vendidas no item.
+      - name: unit_price
+        description: Preço unitário antes do desconto.
+      - name: unit_price_discount
+        description: Fração de desconto entre zero e um.
+      - name: gross_revenue
+        description: Quantidade multiplicada pelo preço unitário.
+      - name: discount_amount
+        description: Receita bruta multiplicada pela fração de desconto.
+      - name: net_revenue
+        description: Receita bruta menos desconto.
